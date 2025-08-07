@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TABETE - Share resources, Build community</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #14b8a6 0%, #06b6d4 100%);
+        }
+        .tab-active {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+        }
+        .tab-inactive {
+            background-color: transparent;
+        }
+        .tab-inactive:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 6px 16px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <div class="container mx-auto px-4 py-6 max-w-md">
+        <!-- Header -->
+        <div class="text-center mb-6">
+            <h1 class="text-white text-3xl font-bold mb-2">TABETE</h1>
+            <p class="text-white text-lg opacity-90">Share resources, Build community</p>
+        </div>
+
+        <!-- Welcome Section with Logout Button -->
+        <div class="flex justify-between items-center mb-6">
+            <div class="text-white text-lg">Welcome, nastu!</div>
+            <div class="flex items-center space-x-3">
+                <button class="logout-btn" onclick="logout()">ログアウト</button>
+                <i class="fas fa-bell text-white text-xl"></i>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="flex justify-center mb-6">
+            <div class="flex space-x-4">
+                <button class="tab-active text-white px-4 py-2 text-sm flex items-center space-x-2" onclick="switchTab('home')">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </button>
+                <button class="tab-inactive text-white px-4 py-2 text-sm flex items-center space-x-2" onclick="switchTab('applications')">
+                    <i class="fas fa-list"></i>
+                    <span>申請リスト</span>
+                </button>
+                <button class="tab-inactive text-white px-4 py-2 text-sm flex items-center space-x-2" onclick="switchTab('approvals')">
+                    <i class="fas fa-check"></i>
+                    <span>承認</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="home-content">
+            <!-- Give and Get Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <!-- Give to Community Card -->
+                <div class="card p-6">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="text-2xl">💚</span>
+                        <h3 class="text-lg font-semibold text-gray-800">Give to Community</h3>
+                    </div>
+                    <div class="mb-4">
+                        <input type="number" placeholder="星数" class="w-full p-3 border border-gray-200 rounded-lg" />
+                    </div>
+                    <button class="w-full bg-green-600 text-white py-3 rounded-lg font-medium hover:bg-green-700 transition">
+                        Give 0 Starr
+                    </button>
+                </div>
+
+                <!-- Get from Community Card -->
+                <div class="card p-6">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="text-2xl">💙</span>
+                        <h3 class="text-lg font-semibold text-gray-800">Get from Community</h3>
+                    </div>
+                    <div class="space-y-3 mb-4">
+                        <input type="number" placeholder="星数" class="w-full p-3 border border-gray-200 rounded-lg" />
+                        <input type="text" placeholder="申請理由" class="w-full p-3 border border-gray-200 rounded-lg" />
+                    </div>
+                    <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition">
+                        Get 0 Starr
+                    </button>
+                </div>
+            </div>
+
+            <!-- Application Status -->
+            <div class="card p-6 mb-6">
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fas fa-clipboard-list text-blue-600 text-xl"></i>
+                    <h3 class="text-lg font-semibold text-gray-800">自分の申請状況</h3>
+                </div>
+                <div class="flex justify-between items-center">
+                    <div>
+                        <div class="text-xl font-bold text-gray-800">500 Starr</div>
+                        <div class="text-gray-600">ライスクリスピー食べたい</div>
+                        <div class="text-sm text-gray-500">2025/8/6</div>
+                    </div>
+                    <div class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-medium">
+                        承認待ち (0/5)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Community Impact -->
+            <div class="card p-6 mb-6">
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fas fa-chart-bar text-purple-600 text-xl"></i>
+                    <h3 class="text-lg font-semibold text-gray-800">Community Impact</h3>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-green-600">0</div>
+                        <div class="text-gray-600 text-sm">Total Given</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-blue-600">0</div>
+                        <div class="text-gray-600 text-sm">Total Received</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Applications Content -->
+        <div id="applications-content" class="hidden">
+            <div class="card p-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">申請リスト</h3>
+                <p class="text-gray-600">現在申請はありません</p>
+            </div>
+        </div>
+
+        <!-- Approvals Content -->
+        <div id="approvals-content" class="hidden">
+            <div class="card p-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">承認待ち</h3>
+                <p class="text-gray-600">承認待ちの項目はありません</p>
+            </div>
+        </div>
+
+        <!-- Footer Text -->
+        <div class="text-center text-white text-sm opacity-80 mt-8 px-4">
+            TABETEは、コミュニティで支え合うプラットフォームです。個人間での送金を目的としたサービスではなく、現在は少額での実証実験を行っております。
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Hide all content
+            document.getElementById('home-content').classList.add('hidden');
+            document.getElementById('applications-content').classList.add('hidden');
+            document.getElementById('approvals-content').classList.add('hidden');
+
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('button[onclick^="switchTab"]');
+            tabs.forEach(tab => {
+                tab.className = tab.className.replace('tab-active', 'tab-inactive');
+            });
+
+            // Show selected content and activate tab
+            if (tabName === 'home') {
+                document.getElementById('home-content').classList.remove('hidden');
+                event.target.className = event.target.className.replace('tab-inactive', 'tab-active');
+            } else if (tabName === 'applications') {
+                document.getElementById('applications-content').classList.remove('hidden');
+                event.target.className = event.target.className.replace('tab-inactive', 'tab-active');
+            } else if (tabName === 'approvals') {
+                document.getElementById('approvals-content').classList.remove('hidden');
+                event.target.className = event.target.className.replace('tab-inactive', 'tab-active');
+            }
+        }
+
+        function logout() {
+            if (confirm('ログアウトしますか？')) {
+                alert('ログアウトしました');
+            }
+        }
+    </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"96b4f4e15eb296c8","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"version":"2025.7.0","token":"4edd5f8ec12a48cfa682ab8261b80a79"}' crossorigin="anonymous"></script>
+</body>
+</html>
+    <script id="html_badge_script1">
+        window.__genspark_remove_badge_link = "https://www.genspark.ai/api/html_badge/" +
+            "remove_badge?token=To%2FBnjzloZ3UfQdcSaYfDiUSwW%2F8qyNzg%2FPbLMYNOywn0o%2FLcR%2FFAP05ocAA79dYgG9MsVPT3acewQ65Z3OfTX760SeZUGSB4zbWAESW50WPiU8cB%2B60TYnfRyaipEMD04O64kgykppb3fMtqfYXYyPA9nU6ha%2BfPY4v6RcIToT1KjLOJXdw8ucmtkHo1KfVr7qov%2Fnz9cqaBHh67HVhnEtecL4eUZpgccCDp2TgHU84lSVA4qPmtX0miDZsKr20FbAb0BW84gwSqU6wca9V3mHHtXqr6yPgoK7vhK6ptHFDaTOzBZ2EyG58%2FGBSTWoarNJm9sRogsV80P0pYVrSZ7kUrMDDv%2BPcErFFKNpbX3Igepa3vQ7o2f3w49HHA5gzL2q%2FcYJbFnw%2B8mHqDSldmpVU7gFLq4TDXtYg64nsllew%2BQt0hlBGevIm9F8%2Fbt6tKuOW4uTTtuUtC%2B66DfWqFrRFtR18C16UtHCnuEsvFokStAdjFicz31LhVyTbeYe1FTg8OpEZX%2BQgQMJgaxHFzw%3D%3D";
+        window.__genspark_locale = "ja-JP";
+        window.__genspark_token = "To/BnjzloZ3UfQdcSaYfDiUSwW/8qyNzg/PbLMYNOywn0o/LcR/FAP05ocAA79dYgG9MsVPT3acewQ65Z3OfTX760SeZUGSB4zbWAESW50WPiU8cB+60TYnfRyaipEMD04O64kgykppb3fMtqfYXYyPA9nU6ha+fPY4v6RcIToT1KjLOJXdw8ucmtkHo1KfVr7qov/nz9cqaBHh67HVhnEtecL4eUZpgccCDp2TgHU84lSVA4qPmtX0miDZsKr20FbAb0BW84gwSqU6wca9V3mHHtXqr6yPgoK7vhK6ptHFDaTOzBZ2EyG58/GBSTWoarNJm9sRogsV80P0pYVrSZ7kUrMDDv+PcErFFKNpbX3Igepa3vQ7o2f3w49HHA5gzL2q/cYJbFnw+8mHqDSldmpVU7gFLq4TDXtYg64nsllew+Qt0hlBGevIm9F8/bt6tKuOW4uTTtuUtC+66DfWqFrRFtR18C16UtHCnuEsvFokStAdjFicz31LhVyTbeYe1FTg8OpEZX+QgQMJgaxHFzw==";
+    </script>
+    
+    <script id="html_notice_dialog_script" src="https://www.genspark.ai/notice_dialog.js"></script>
+    
